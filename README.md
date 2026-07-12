@@ -36,17 +36,33 @@
 
 ## 저장소 구조
 
+분석 파이프라인 단계 순서대로 구성했습니다.
+
 ```
-├── analyze_facilities*.py      # 시설 데이터 통합·정합성 분석 (탐색 → final 순으로 발전)
-├── viz_*.py                    # 시각화 스크립트 (코로플레스, 커버리지 지도, 4분면, 히트맵 등)
-├── generate_dementia_accessibility_map.py   # 접근성 지도 생성 메인
-├── scripts/                    # 데이터 스크래핑·노트북 셀 삽입 유틸
-├── seoul_dementia_viz.ipynb    # 최종 분석 노트북
-├── final_viz.ipynb             # 최종 제출 시각화 노트북
-└── docs/img/                   # 대표 결과물
+├── notebooks/
+│   ├── seoul_dementia_viz.ipynb            # 분석 과정 노트북
+│   └── final_viz.ipynb                     # 최종 제출 시각화 노트북 (12개 시각화)
+├── src/
+│   ├── 01_collection/
+│   │   └── scrape_seoul_facilities.py      # 치매정보통합시스템 시설 스크래퍼 (5개 유형)
+│   ├── 02_preprocessing/
+│   │   └── analyze_facilities_final.py     # 이종 소스 통합 — 주소 정규화·중복 제거·교차 검증
+│   ├── 03_accessibility/
+│   │   └── generate_dementia_accessibility_map.py   # 도보 접근성(15/30분) 계산·지도 생성
+│   └── 04_visualization/
+│       ├── viz_dual_coverage.py            # 15/30분 이중 커버리지 지도
+│       ├── viz_coverage_choropleth.py      # 면적·인구 커버율 코로플레스
+│       ├── viz_coverage_map_osmnx.py       # OSMnx 도보 네트워크 기반 커버리지 지도
+│       ├── viz_quadrant_scatter.py         # 자치구 4분면 분류 산점도
+│       ├── viz_facility_heatmap.py         # 시설유형 × 자치구 히트맵
+│       └── ...                             # 진단시설 커버리지, 등급별 분포, 인력 균형 등
+├── tools/                                  # 최종 노트북 조립 유틸 (셀 삽입·생성기)
+├── archive/                                # 탐색 단계 코드 (통합 v1·v2, Overpass 구버전 지도)
+└── docs/img/                               # 대표 결과물 4종
 ```
 
-`data/`(원본 공공데이터), `output/`(전체 산출물)은 용량·재배포 문제로 저장소에서 제외했습니다.
+- `archive/`는 최종본에 이르기까지의 탐색 과정입니다 — 데이터 정합성 원인 조사(v1→v2→final), Overpass 직접 파싱에서 OSMnx로 개선한 이력을 남겼습니다.
+- `data/`(원본 공공데이터 218MB), `output/`(전체 산출물)은 용량·재배포 문제로 제외했습니다. 스크립트는 저장소 루트 기준 `data/`, `output/` 경로를 참조합니다.
 
 ## 데이터 출처
 
